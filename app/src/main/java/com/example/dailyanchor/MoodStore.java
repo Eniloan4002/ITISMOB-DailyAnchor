@@ -15,9 +15,11 @@ public class MoodStore {
     private static final SimpleDateFormat KEY_FORMAT = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
 
     private final SharedPreferences prefs;
+    private final EntryDatabase database;
 
     public MoodStore(Context context) {
         prefs = context.getApplicationContext().getSharedPreferences("dailyanchor", Context.MODE_PRIVATE);
+        database = new EntryDatabase(context.getApplicationContext());
         if (SEED_DEMO_DATA && !prefs.getBoolean("seeded", false)) {
             seed();
         }
@@ -39,10 +41,21 @@ public class MoodStore {
     // ENTRIES
 
     public Mood getMood(String day) {
-        return Mood.fromName(prefs.getString("mood_" + day, null));
+        Mood saved = database.getMood(day);
+        return saved != null ? saved : Mood.fromName(prefs.getString("mood_" + day, null));
     }
 
+    public DemoSession.Entry getEntry(String day) { return database.getEntry(day); }
+
+    public void saveEntry(String day, Mood mood, String text, String photo) {
+        database.save(day, mood, text, photo);
+    }
+
+    public java.util.List<String> photoDays() { return database.photoDays(); }
+
     public void setMood(String day, Mood mood) {
+        DemoSession.Entry entry = database.getEntry(day);
+        database.save(day, mood, entry == null ? "" : entry.text, entry == null ? null : entry.photo);
         SharedPreferences.Editor e = prefs.edit();
         if (mood == null) e.remove("mood_" + day);
         else e.putString("mood_" + day, mood.name());

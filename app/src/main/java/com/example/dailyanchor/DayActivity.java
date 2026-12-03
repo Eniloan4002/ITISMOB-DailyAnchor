@@ -92,7 +92,7 @@ public class DayActivity extends AppCompatActivity {
         findViewById(R.id.btn_back).setOnClickListener(v -> finish());
 
         diary = findViewById(R.id.diary_text);
-        DemoSession.Entry previous = DemoSession.getEntry(dayKey);
+        DemoSession.Entry previous = store.getEntry(dayKey);
         if (previous != null) diary.setText(previous.text);
         ScrollView scroll = findViewById(R.id.day_root);
         diary.setOnFocusChangeListener((view, focused) -> {
@@ -152,8 +152,8 @@ public class DayActivity extends AppCompatActivity {
                 Toast.makeText(this, "Add a mood or a little thought first!", Toast.LENGTH_SHORT).show();
                 return;
             }
-            DemoSession.saveEntry(dayKey, selected, diary.getText().toString(), currentPhoto);
-            Toast.makeText(this, "Saved for this demo session ♡", Toast.LENGTH_SHORT).show();
+            store.saveEntry(dayKey, selected, diary.getText().toString(), currentPhoto);
+            Toast.makeText(this, "Saved on this device ♡", Toast.LENGTH_SHORT).show();
             finish();
         });
     }

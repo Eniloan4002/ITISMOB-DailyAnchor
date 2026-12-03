@@ -1,11 +1,6 @@
 package com.example.dailyanchor;
 
-import java.util.ArrayList;
 import java.util.Calendar;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
 
 public final class DemoSession {
 
@@ -13,18 +8,6 @@ public final class DemoSession {
     public static String email = "johndoe@mail.com";
     public static String birthday = "January 1, 2004";
     public static String password = "password";
-
-    private static final Map<String, Entry> entries = new HashMap<>();
-
-    static {
-        Calendar day = Calendar.getInstance();
-        Mood[] sampleMoods = {Mood.HAPPY, Mood.NEUTRAL, Mood.HAPPY};
-        for (int i = 1; i <= 3; i++) {
-            day.setTimeInMillis(System.currentTimeMillis());
-            day.add(Calendar.DAY_OF_MONTH, -i);
-            entries.put(MoodStore.key(day), new Entry(sampleMoods[i - 1], "", null));
-        }
-    }
 
     private DemoSession() {
     }
@@ -41,17 +24,8 @@ public final class DemoSession {
         }
     }
 
-    public static Entry getEntry(String day) {
-        return entries.get(day);
-    }
-
     public static Mood getMood(String day, MoodStore store) {
-        Entry entry = getEntry(day);
-        return entry != null ? entry.mood : store.getMood(day);
-    }
-
-    public static void saveEntry(String day, Mood mood, String text, String photo) {
-        entries.put(day, new Entry(mood, text, photo));
+        return store.getMood(day);
     }
 
     public static int[] moodCounts(Calendar first, int days, MoodStore store) {
@@ -80,12 +54,4 @@ public final class DemoSession {
         return percentages;
     }
 
-    public static List<String> photoDays() {
-        List<String> dates = new ArrayList<>();
-        for (Map.Entry<String, Entry> entry : entries.entrySet()) {
-            if (entry.getValue().photo != null) dates.add(entry.getKey());
-        }
-        Collections.sort(dates, Collections.reverseOrder());
-        return dates;
-    }
 }

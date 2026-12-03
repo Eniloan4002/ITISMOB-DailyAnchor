@@ -189,7 +189,7 @@ public class HomeFragment extends Fragment {
         LinearLayout grid = root.findViewById(R.id.memories_grid);
         TextView empty = root.findViewById(R.id.memories_empty);
         grid.removeAllViews();
-        List<String> dates = DemoSession.photoDays();
+        List<String> dates = store.photoDays();
         empty.setVisibility(dates.isEmpty() ? View.VISIBLE : View.GONE);
         empty.setOnClickListener(v -> openDay(MoodStore.key(Calendar.getInstance())));
         int size = Math.round(122 * getResources().getDisplayMetrics().density);
@@ -202,7 +202,7 @@ public class HomeFragment extends Fragment {
             grid.addView(row, rp);
             for (int j = i; j < Math.min(i + 2, dates.size()); j++) {
                 String date = dates.get(j);
-                DemoSession.Entry entry = DemoSession.getEntry(date);
+                DemoSession.Entry entry = store.getEntry(date);
                 FrameLayout card = new FrameLayout(requireContext());
                 card.setBackgroundResource(R.drawable.bg_card_white);
                 card.setClipToOutline(true);
